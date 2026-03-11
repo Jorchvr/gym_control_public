@@ -1,0 +1,282 @@
+/* =========================================
+   1. VARIABLES DE TEMA (DISEÑO MATE TOTAL)
+   ========================================= */
+:root {
+  /* MODO NOCHE: Gris Oscuro + Rojo Mate */
+  --bg-color: #1a1c21;
+  --text-color: #e8ecf1;
+  --card-bg: rgba(24, 26, 31, 0.9);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --btn-color: #991b1b; /* ROJO MATE */
+  --accent-red: #991b1b;
+  --radius: 12px;
+  --space-lg: 2rem;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode {
+  /* MODO DÍA: Blanco + Azul Mate */
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --card-bg: #ffffff;
+  --border-color: #000000;
+  --btn-color: #4169E1; /* AZUL REY MATE */
+}
+
+/* =========================================
+   2. FIX GLOBAL Y ESTRUCTURA
+   ========================================= */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background 0.3s ease;
+}
+
+/* Fuerza letras negras totales en modo claro sin excepción */
+body.light-mode, 
+body.light-mode * {
+  color: #000000 !important;
+}
+
+/* Los botones mantienen texto blanco sobre el azul/rojo mate */
+body.light-mode .btn, 
+body.light-mode .product-square-btn, 
+body.light-mode button,
+body.light-mode input[type="submit"] {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   3. LAYOUT DIVIDIDO (SIMETRÍA 50/50)
+   ========================================= */
+.split-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.panel {
+  flex: 0 0 50%; /* OBLIGA a ser 50% */
+  max-width: 50%;
+  padding: var(--space-lg);
+  box-sizing: border-box;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.gym-panel { border-right: 1px solid var(--border-color); }
+
+/* =========================================
+   4. BOTONES (UNIFORMES MATE)
+   ========================================= */
+.btn, .btn-primary, .btn-accent, .btn-danger, .product-square-btn, 
+input[type="submit"], button {
+  background-color: var(--btn-color) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  padding: 0.9rem 1.35rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn:hover, .product-square-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-sm { padding: .45rem .6rem; font-size: .9rem; }
+
+/* =========================================
+   5. TARJETAS (CARDS) Y TABLAS
+   ========================================= */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nice-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.nice-table tbody tr:hover {
+  background: radial-gradient(circle at left, rgba(153, 27, 27, 0.1), transparent 60%);
+}
+
+.nice-table thead th {
+  text-align: left;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   6. TIENDA Y CARRITO (SHOP)
+   ========================================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.product-square-btn {
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 1rem;
+}
+
+.mini-cart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================
+   7. ELEMENTOS ESPECIALES (TICKET/STATUS)
+   ========================================= */
+/* =========================================
+   7. ELEMENTOS ESPECIALES (TICKET/STATUS)
+   ========================================= */
+
+/* --- PANEL DE ESTADO MINIMALISTA --- */
+.status-panel {
+  padding: 1.5rem !important;
+  border-radius: 12px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* MODO NOCHE: Verde Mate Oscuro */
+.status-panel--ok { 
+  background-color: #064e3b !important; 
+  border: 1px solid #10b981 !important; 
+}
+
+/* MODO DÍA: Verde Mate Pálido */
+body.light-mode .status-panel--ok { 
+  background-color: #ecfdf5 !important; 
+  border: 1px solid #10b981 !important; 
+}
+
+/* ROJO MATE PARA DEUDA (Ambos modos) */
+.status-panel--debt { 
+  background-color: rgba(153, 27, 27, 0.1) !important; 
+  border: 1px solid #991b1b !important; 
+}
+
+/* TIPOGRAFÍA MINIMALISTA */
+.status-kicker {
+  font-size: 0.9rem !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  font-weight: 600 !important;
+}
+
+.status-big {
+  font-size: 2rem !important; 
+  font-weight: 800 !important;
+  margin: 0 0 0.5rem 0 !important;
+  text-shadow: none !important; 
+}
+
+.status-sub {
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+
+/* --- TICKET Y FOTOS --- */
+.ticket-card {
+  background: #fdfdfd;
+  color: #111827 !important;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.client-photo--xl {
+  width: 160px;
+  height: 160px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+/* =========================================
+   8. FORMULARIOS E INPUTS
+   ========================================= */
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  outline: none;
+}
+
+body.light-mode .form-input {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+}
+
+/* =========================================
+   9. RESPONSIVIDAD
+   ========================================= */
+@media (max-width: 1024px) {
+  .split-container { flex-direction: column; height: auto; }
+  .panel { flex: 0 0 auto; width: 100%; max-width: 100%; }
+}
+/* =========================================
+   FIX: QUITAR IMAGEN GRANDE Y LOGO PEQUEÑO
+   ========================================= */
+
+/* 1. Forzar que el logo sea pequeño (como estaba antes) */
+.logo {
+  height: 55px !important; /* Tamaño pequeño para el header */
+  width: auto !important;
+  max-width: 150px !important;
+  object-fit: contain !important;
+  background: transparent !important; /* Quita el fondo blanco si lo tiene */
+  box-shadow: none !important; /* Quita la sombra pesada */
+  border: none !important;
+}
+
+/* 2. Quitar la imagen gigante de fondo o del panel */
+.gym-panel, 
+.panel, 
+body, 
+.split-container {
+  background-image: none !important; /* Elimina fondos pesados */
+}
+
+/* 3. Asegurar que el header no se rompa */
+.header-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-bottom: 1.5rem !important;
+}
